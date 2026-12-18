@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notebook Pionieri – bozza pagine</title>
+<meta name="claude:search" content="Bozza visiva delle pagine interne di un taccuino tascabile 90x140 mm: copertina, registro mensile ore e studi biblici, riepilogo annuale settembre-agosto, agenda settimanale, obiettivi, appunti, scritture preferite ed eventi speciali. Si scorre in orizzontale come una galleria di pagine stampabili.">
+<style>
+:root{--ink:#2b2b2b;--line:#c9c2b4;--paper:#fbf8f1;--accent:#2f5d62;--soft:#e8efe9}
+*{box-sizing:border-box}
+body{margin:0;background:#e9e6df;color:var(--ink);font-family:Georgia,serif}
+header{padding:20px 24px 4px}
+h1{font-size:22px;margin:0 0 4px}
+header p{margin:0;font:14px system-ui,sans-serif;color:#555}
+.rail{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 24px 32px}
+.cell{flex:0 0 auto;scroll-snap-align:center;min-width:0}
+.cap{font:12px system-ui,sans-serif;color:#666;margin-top:8px;text-align:center}
+/* 90 x 140 mm -> 360 x 560 px */
+.page{width:360px;height:560px;background:var(--paper);box-shadow:0 4px 18px #0003;padding:26px 24px;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.page h2{font-size:15px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 4px;color:var(--accent);font-family:system-ui,sans-serif}
+.page .sub{font:11px system-ui,sans-serif;color:#777;margin-bottom:12px}
+.fld{font:11px system-ui,sans-serif;display:flex;gap:6px;align-items:flex-end;margin-bottom:8px}
+.fld i{flex:1;border-bottom:1px solid var(--ink);height:14px}
+table{border-collapse:collapse;width:100%;font:10px system-ui,sans-serif}
+th,td{border:1px solid var(--line);text-align:center;height:14.4px;padding:0}
+th{background:var(--soft);font-weight:600}
+td.d{width:26px;color:#888}
+.lines{flex:1;background:repeating-linear-gradient(transparent 0 23px,var(--line) 23px 24px)}
+.dots{flex:1;background-image:radial-gradient(var(--line) 1.2px,transparent 1.3px);background-size:18px 18px}
+.cover{background:var(--accent);color:#fff;justify-content:center;align-items:center;text-align:center}
+.cover h1{font-size:30px;letter-spacing:.08em;margin:0 0 10px}
+.cover .rule{width:60px;height:2px;background:#fff8;margin:12px auto}
+.cover small{font:12px system-ui,sans-serif;opacity:.85}
+.box{border:1px solid var(--line);border-radius:4px;padding:6px 8px;font:11px system-ui,sans-serif;margin-bottom:8px}
+.week .day{display:flex;border-bottom:1px solid var(--line);flex:1;font:11px system-ui,sans-serif}
+.week .day b{width:34px;color:var(--accent);padding-top:4px}
+.goal{display:flex;gap:8px;align-items:center;font:12px system-ui,sans-serif;margin:7px 0}
+.goal i{flex:1;border-bottom:1px solid var(--ink);height:14px}
+.chk{width:12px;height:12px;border:1.5px solid var(--ink);border-radius:2px}
+.months{display:flex;flex-direction:column;flex:1}
+.months div{flex:1;border-bottom:1px solid var(--line);display:flex;font:11px system-ui,sans-serif}
+.months b{width:70px;color:var(--accent);padding-top:3px;font-weight:600}
+.verse{border-bottom:1px solid var(--line);flex:1;font:11px system-ui,sans-serif;color:#777;padding-top:3px}
+</style>
+</head>
+<body>
+<header>
+<h1>Notebook Pionieri – bozza pagine interne</h1>
+<p>Formato 90 × 140 mm (assunto: se è diverso, dimmelo). Scorri di lato. Ogni pagina è un’idea da affinare.</p>
+</header>
+<div class="rail">
+
+<div class="cell"><div class="page cover">
+<small>ANNO DI SERVIZIO</small>
+<div class="rule"></div>
+<h1>MINISTERO<br>PIONIERE</h1>
+<div class="rule"></div>
+<small>Settembre 20__ – Agosto 20__</small>
+</div><div class="cap">Copertina</div></div>
+
+<div class="cell"><div class="page">
+<h2>Registro mensile</h2>
+<div class="sub">Ore di servizio e studi biblici</div>
+<div class="fld">Mese <i></i> Obiettivo ore <i style="max-width:60px"></i></div>
+<table id="grid"></table>
+<div class="fld" style="margin-top:10px">Totale ore <i></i> Studi <i></i></div>
+</div><div class="cap">Griglia mensile (31 giorni)</div></div>
+
+<div class="cell"><div class="page">
+<h2>Riepilogo annuale</h2>
+<div class="sub">Anno di servizio · settembre – agosto</div>
+<table id="year"></table>
+</div><div class="cap">Riepilogo ore e studi</div></div>
+
+<div class="cell"><div class="page week">
+<h2>Agenda settimanale</h2>
+<div class="sub">Settimana dal ____ al ____</div>
+<div class="day"><b>Lun</b></div><div class="day"><b>Mar</b></div><div class="day"><b>Mer</b></div><div class="day"><b>Gio</b></div><div class="day"><b>Ven</b></div><div class="day"><b>Sab</b></div><div class="day"><b>Dom</b></div>
+</div><div class="cap">Programmare le uscite</div></div>
+
+<div class="cell"><div class="page">
+<h2>Obiettivi del mese</h2>
+<div class="sub">Mese ____________</div>
+<div class="box">Ore da raggiungere: ______ &nbsp; Ore a settimana: ______</div>
+<div class="goal"><span class="chk"></span><i></i></div><div class="goal"><span class="chk"></span><i></i></div><div class="goal"><span class="chk"></span><i></i></div><div class="goal"><span class="chk"></span><i></i></div>
+<div class="sub" style="margin-top:14px">Settimana 1 · 2 · 3 · 4 · 5</div>
+<table id="wk"></table>
+<div class="sub" style="margin-top:14px">Note</div><div class="lines"></div>
+</div><div class="cap">Obiettivi mensili</div></div>
+
+<div class="cell"><div class="page">
+<h2>Adunanza</h2>
+<div class="sub">Data ______ &nbsp; Tema ______________</div>
+<div class="lines"></div>
+</div><div class="cap">Appunti adunanze</div></div>
+
+<div class="cell"><div class="page">
+<h2>Assemblea / Congresso</h2>
+<div class="sub">Data ______ &nbsp; Programma ____________</div>
+<div class="dots"></div>
+</div><div class="cap">Appunti assemblee (puntinata)</div></div>
+
+<div class="cell"><div class="page">
+<h2>Scritture preferite</h2>
+<div class="sub">Da avere a portata di mano</div>
+<div class="verse">Versetto</div><div class="verse">Versetto</div><div class="verse">Versetto</div><div class="verse">Versetto</div><div class="verse">Versetto</div><div class="verse">Versetto</div><div class="verse">Versetto</div><div class="verse">Versetto</div>
+</div><div class="cap">Versetti e presentazioni</div></div>
+
+<div class="cell"><div class="page">
+<h2>Eventi speciali</h2>
+<div class="sub">Congressi · assemblee · visita del sorvegliante</div>
+<div class="months" id="ev"></div>
+</div><div class="cap">Pagina annuale per mesi</div></div>
+
+<div class="cell"><div class="page">
+<h2>Calendario perpetuo</h2>
+<div class="sub">Segna anno e giorno della settimana</div>
+<table id="perp"></table>
+</div><div class="cap">Accanto agli eventi</div></div>
+
+<div class="cell"><div class="page">
+<h2>Note</h2>
+<div class="lines"></div>
+</div><div class="cap">Pagina a righe</div></div>
+
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let g='<tr><th>G</th><th>Ore</th><th>Studi</th><th>G</th><th>Ore</th><th>Studi</th></tr>';
+for(let i=1;i<=16;i++){const j=i+16;g+=`<tr><td class="d">${i}</td><td></td><td></td><td class="d">${j<=31?j:''}</td><td></td><td></td></tr>`}
+$('grid').innerHTML=g.replace(/<tr><td class="d">(\d+)<\/td>/g,(m)=>m);
+const M=['Set','Ott','Nov','Dic','Gen','Feb','Mar','Apr','Mag','Giu','Lug','Ago'];
+$('year').innerHTML='<tr><th>Mese</th><th>Ore</th><th>Studi</th></tr>'+M.map(m=>`<tr><td class="d" style="width:auto;height:28px">${m}</td><td></td><td></td></tr>`).join('')+'<tr><th style="height:28px">Totale</th><th></th><th></th></tr>';
+$('wk').innerHTML='<tr><th>Sett.</th><th>Previste</th><th>Fatte</th></tr>'+[1,2,3,4,5].map(n=>`<tr><td class="d" style="width:auto;height:22px">${n}</td><td></td><td></td></tr>`).join('');
+const F=['Settembre','Ottobre','Novembre','Dicembre','Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto'];
+$('ev').innerHTML=F.map(m=>`<div><b>${m}</b></div>`).join('');
+$('perp').innerHTML='<tr><th>Giorno</th><th>L</th><th>M</th><th>M</th><th>G</th><th>V</th><th>S</th><th>D</th></tr>'+[...Array(31)].map((_,i)=>`<tr><td class="d" style="width:auto;height:13px">${i+1}</td>${'<td></td>'.repeat(7)}</tr>`).join('');
+</script>
+</body>
+</html>
