@@ -41,7 +41,7 @@ td.d{width:26px;color:#888}
 .months div{flex:1;border-bottom:1px solid var(--line);display:flex;font:11px system-ui,sans-serif}
 .months b{width:70px;color:var(--accent);padding-top:3px;font-weight:600}
 .verse{border-bottom:1px solid var(--line);flex:1;font:11px system-ui,sans-serif;color:#777;padding-top:3px}
-</style>
+.reg{flex:1;display:flex;flex-direction:column;min-height:0}.reg h2{margin:0 0 3px;font-size:13px}.table.g,table.g td,table.g th{height:11.6px;font-size:9px}.reg .fld{margin:4px 0 0;font-size:10px}</style>
 </head>
 <body>
 <header>
@@ -58,19 +58,7 @@ td.d{width:26px;color:#888}
 <small>Settembre 20__ – Agosto 20__</small>
 </div><div class="cap">Copertina</div></div>
 
-<div class="cell"><div class="page">
-<h2>Registro mensile</h2>
-<div class="sub">Ore di servizio e studi biblici</div>
-<div class="fld">Mese <i></i> Obiettivo ore <i style="max-width:60px"></i></div>
-<table id="grid"></table>
-<div class="fld" style="margin-top:10px">Totale ore <i></i> Studi <i></i></div>
-</div><div class="cap">Griglia mensile (31 giorni)</div></div>
-
-<div class="cell"><div class="page">
-<h2>Riepilogo annuale</h2>
-<div class="sub">Anno di servizio · settembre – agosto</div>
-<table id="year"></table>
-</div><div class="cap">Riepilogo ore e studi</div></div>
+<div id="regs" style="display:contents"></div>
 
 <div class="cell"><div class="page week">
 <h2>Agenda settimanale</h2>
@@ -126,13 +114,15 @@ td.d{width:26px;color:#888}
 </div>
 <script>
 const $=id=>document.getElementById(id);
-let g='<tr><th>G</th><th>Ore</th><th>Studi</th><th>G</th><th>Ore</th><th>Studi</th></tr>';
-for(let i=1;i<=16;i++){const j=i+16;g+=`<tr><td class="d">${i}</td><td></td><td></td><td class="d">${j<=31?j:''}</td><td></td><td></td></tr>`}
-$('grid').innerHTML=g.replace(/<tr><td class="d">(\d+)<\/td>/g,(m)=>m);
-const M=['Set','Ott','Nov','Dic','Gen','Feb','Mar','Apr','Mag','Giu','Lug','Ago'];
-$('year').innerHTML='<tr><th>Mese</th><th>Ore</th><th>Studi</th></tr>'+M.map(m=>`<tr><td class="d" style="width:auto;height:28px">${m}</td><td></td><td></td></tr>`).join('')+'<tr><th style="height:28px">Totale</th><th></th><th></th></tr>';
-$('wk').innerHTML='<tr><th>Sett.</th><th>Previste</th><th>Fatte</th></tr>'+[1,2,3,4,5].map(n=>`<tr><td class="d" style="width:auto;height:22px">${n}</td><td></td><td></td></tr>`).join('');
 const F=['Settembre','Ottobre','Novembre','Dicembre','Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto'];
+function reg(m){let r='<tr><th>G</th><th>Ore</th><th>Studi</th><th>G</th><th>Ore</th><th>Studi</th></tr>';
+for(let i=1;i<=16;i++){const j=i+16;r+=`<tr><td class="d">${i}</td><td></td><td></td><td class="d">${j<=31?j:''}</td><td></td><td></td></tr>`}
+return `<div class="reg"><h2>${m}</h2><table class="g">${r}</table><div class="fld">Totale ore <i></i> Studi <i></i> Obiettivo <i></i></div></div>`}
+let pages='';for(let p=0;p<6;p++)pages+=`<div class="cell"><div class="page" style="gap:6px">${reg(F[2*p])}${reg(F[2*p+1])}</div><div class="cap">Registro · ${F[2*p]} + ${F[2*p+1]}</div></div>`;
+$('regs').innerHTML=pages;
+
+$('wk').innerHTML='<tr><th>Sett.</th><th>Previste</th><th>Fatte</th></tr>'+[1,2,3,4,5].map(n=>`<tr><td class="d" style="width:auto;height:22px">${n}</td><td></td><td></td></tr>`).join('');
+
 $('ev').innerHTML=F.map(m=>`<div><b>${m}</b></div>`).join('');
 $('perp').innerHTML='<tr><th>Giorno</th><th>L</th><th>M</th><th>M</th><th>G</th><th>V</th><th>S</th><th>D</th></tr>'+[...Array(31)].map((_,i)=>`<tr><td class="d" style="width:auto;height:13px">${i+1}</td>${'<td></td>'.repeat(7)}</tr>`).join('');
 </script>
