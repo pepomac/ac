@@ -60,33 +60,13 @@ td.d{width:26px;color:#888}
 
 <div id="regs" style="display:contents"></div>
 
-<div class="cell"><div class="page week">
-<h2>Agenda settimanale</h2>
-<div class="sub">Settimana dal ____ al ____</div>
-<div class="day"><b>Lun</b></div><div class="day"><b>Mar</b></div><div class="day"><b>Mer</b></div><div class="day"><b>Gio</b></div><div class="day"><b>Ven</b></div><div class="day"><b>Sab</b></div><div class="day"><b>Dom</b></div>
-</div><div class="cap">Programmare le uscite</div></div>
-
-<div class="cell"><div class="page">
-<h2>Obiettivi del mese</h2>
-<div class="sub">Mese ____________</div>
-<div class="box">Ore da raggiungere: ______ &nbsp; Ore a settimana: ______</div>
-<div class="goal"><span class="chk"></span><i></i></div><div class="goal"><span class="chk"></span><i></i></div><div class="goal"><span class="chk"></span><i></i></div><div class="goal"><span class="chk"></span><i></i></div>
-<div class="sub" style="margin-top:14px">Settimana 1 · 2 · 3 · 4 · 5</div>
-<table id="wk"></table>
-<div class="sub" style="margin-top:14px">Note</div><div class="lines"></div>
-</div><div class="cap">Obiettivi mensili</div></div>
+<div id="goals" style="display:contents"></div>
 
 <div class="cell"><div class="page">
 <h2>Adunanza</h2>
 <div class="sub">Data ______ &nbsp; Tema ______________</div>
 <div class="lines"></div>
 </div><div class="cap">Appunti adunanze</div></div>
-
-<div class="cell"><div class="page">
-<h2>Assemblea / Congresso</h2>
-<div class="sub">Data ______ &nbsp; Programma ____________</div>
-<div class="dots"></div>
-</div><div class="cap">Appunti assemblee (puntinata)</div></div>
 
 <div class="cell"><div class="page">
 <h2>Scritture preferite</h2>
@@ -99,12 +79,6 @@ td.d{width:26px;color:#888}
 <div class="sub">Congressi · assemblee · visita del sorvegliante</div>
 <div class="months" id="ev"></div>
 </div><div class="cap">Pagina annuale per mesi</div></div>
-
-<div class="cell"><div class="page">
-<h2>Calendario perpetuo</h2>
-<div class="sub">Segna anno e giorno della settimana</div>
-<table id="perp"></table>
-</div><div class="cap">Accanto agli eventi</div></div>
 
 <div class="cell"><div class="page">
 <h2>Note</h2>
@@ -121,10 +95,9 @@ return `<div class="reg"><h2>${m}</h2><table class="g">${r}</table><div class="f
 let pages='';for(let p=0;p<6;p++)pages+=`<div class="cell"><div class="page" style="gap:6px">${reg(F[2*p])}${reg(F[2*p+1])}</div><div class="cap">Registro · ${F[2*p]} + ${F[2*p+1]}</div></div>`;
 $('regs').innerHTML=pages;
 
-$('wk').innerHTML='<tr><th>Sett.</th><th>Previste</th><th>Fatte</th></tr>'+[1,2,3,4,5].map(n=>`<tr><td class="d" style="width:auto;height:22px">${n}</td><td></td><td></td></tr>`).join('');
 
+$('goals').innerHTML=F.map(m=>`<div class="cell"><div class="page"><h2>Obiettivi · ${m}</h2><div class="sub">Obiettivi del mese</div><div class="box">Ore da raggiungere: ______ &nbsp; Ore a settimana: ______</div><div class="goal"><span class="chk"></span><i></i></div><div class="goal"><span class="chk"></span><i></i></div><div class="goal"><span class="chk"></span><i></i></div><div class="goal"><span class="chk"></span><i></i></div><table>${'<tr><th>Sett.</th><th>Previste</th><th>Fatte</th></tr>'+[1,2,3,4,5].map(n=>`<tr><td class="d" style="width:auto;height:22px">${n}</td><td></td><td></td></tr>`).join('')}</table><div class="sub" style="margin-top:14px">Note</div><div class="lines"></div></div><div class="cap">Obiettivi · ${m}</div></div>`).join('');
 $('ev').innerHTML=F.map(m=>`<div><b>${m}</b></div>`).join('');
-$('perp').innerHTML='<tr><th>Giorno</th><th>L</th><th>M</th><th>M</th><th>G</th><th>V</th><th>S</th><th>D</th></tr>'+[...Array(31)].map((_,i)=>`<tr><td class="d" style="width:auto;height:13px">${i+1}</td>${'<td></td>'.repeat(7)}</tr>`).join('');
 </script>
 </body>
 </html>
