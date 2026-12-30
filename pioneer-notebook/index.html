@@ -81,10 +81,10 @@ $('regs').innerHTML=pages;
 const pg=(h,sub,body,cap)=>`<div class="cell"><div class="page"><h2>${h}</h2>${sub?`<div class="sub">${sub}</div>`:''}${body}</div><div class="cap">${cap}</div></div>`;
 const ad=n=>pg('Adunanza','Data ______ &nbsp; Tema ______________','<div class="lines"></div>','Appunti adunanze '+n+'/7');
 $('adun1').innerHTML=[1,2,3,4].map(ad).join('');
-$('scr').innerHTML=[1,2].map(i=>pg('Scritture preferite','Da avere a portata di mano',[...Array(8)].map(()=>'<div class="verse">Versetto</div>').join(''),'Scritture preferite '+i+'/2 · centro del quaderno')).join('');
-$('ev').innerHTML=pg('Eventi speciali','Congressi · assemblee · visita del sorvegliante','<div class="months">'+F.map(m=>`<div><b>${m}</b></div>`).join('')+'</div>','Eventi speciali');
+$('scr').innerHTML=pg('Scritture preferite','Da avere a portata di mano',[...Array(8)].map(()=>'<div class="verse">Versetto</div>').join(''),'Scritture preferite · centro (sinistra)');
+$('ev').innerHTML=pg('Eventi speciali','Congressi · assemblee · visita del sorvegliante','<div class="months">'+F.map(m=>`<div><b>${m}</b></div>`).join('')+'</div>','Eventi speciali · centro (destra)');
 $('adun2').innerHTML=[5,6,7].map(ad).join('');
-$('notes').innerHTML=[...Array(7)].map((_,i)=>pg('Note','','<div class="lines"></div>','Note '+(i+1)+'/7')).join('');
+$('notes').innerHTML=[...Array(8)].map((_,i)=>pg('Note','','<div class="lines"></div>','Note '+(i+1)+'/8')).join('');
 </script>
 </body>
 </html>
